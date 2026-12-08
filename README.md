@@ -46,7 +46,7 @@ flowchart LR
 
 ## My part: API, integration and deployment
 
-BETBOT was a three-person project. My teammates led the probability engine and the stats pipeline; I owned the middle and the plumbing - the API that connects the React frontend to the Python engine, the production deployment, and the Supabase/PostgreSQL database.
+BETBOT was a three-person project: one teammate built the probability engine and the stats pipeline, another designed the frontend, and I owned the middle and the plumbing - the API that connects the frontend to the Python engine, the production deployment, and the Supabase/PostgreSQL database.
 
 **The REST API (FastAPI).** I wrote the first FastAPI server, which turned what had been a command-line tool into a web service. The main endpoints are `GET /api/games` (live games and bookmakers from The Odds API) and `POST /api/slip/generate`, which validates the request with Pydantic and returns an optimised multi. I added the business rules that live at the API boundary too - a time-window check that blocks slips for games already in progress, and an authenticated account-deletion endpoint protected by a JWT dependency that removes the user through the Supabase Admin API.
 
