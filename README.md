@@ -15,9 +15,9 @@
 
 ---
 
-BETBOT is a live product my teammate and I built and run. Users pick an NBA game, a bookmaker, a number of legs and a target multiplier (say 5.0x), and BETBOT searches thousands of player-prop combinations to find the multi with the best estimated win probability at that price. People sign up, sign in and share slips, it's deployed on cloud infrastructure, and a job refreshes NBA player stats every night.
+BETBOT is a live product my two teammates and I built and run. Users pick an NBA game, a bookmaker, a number of legs and a target multiplier (say 5.0x), and BETBOT searches thousands of player-prop combinations to find the multi with the best estimated win probability at that price. People sign up, sign in and share slips, it's deployed on cloud infrastructure, and a job refreshes NBA player stats every night.
 
-> The production source lives in a private repo, since BETBOT is a live product with a two-person team behind it. This page covers the architecture and, in detail, the part I owned: the API, the frontend-backend integration, deployment and the database. I'm happy to walk through the code in an interview.
+> The production source lives in a private repo, since BETBOT is a live product with a three-person team behind it. This page covers the architecture and, in detail, the part I owned: the API, the frontend-backend integration, deployment and the database. I'm happy to walk through the code in an interview.
 
 ## What it does
 
@@ -46,7 +46,7 @@ flowchart LR
 
 ## My part: API, integration and deployment
 
-BETBOT was a two-person project. My teammate led the probability engine and the stats pipeline; I owned the middle and the plumbing - the API that connects the React frontend to the Python engine, the production deployment, and the Supabase/PostgreSQL database.
+BETBOT was a three-person project. My teammates led the probability engine and the stats pipeline; I owned the middle and the plumbing - the API that connects the React frontend to the Python engine, the production deployment, and the Supabase/PostgreSQL database.
 
 **The REST API (FastAPI).** I wrote the first FastAPI server, which turned what had been a command-line tool into a web service. The main endpoints are `GET /api/games` (live games and bookmakers from The Odds API) and `POST /api/slip/generate`, which validates the request with Pydantic and returns an optimised multi. I added the business rules that live at the API boundary too - a time-window check that blocks slips for games already in progress, and an authenticated account-deletion endpoint protected by a JWT dependency that removes the user through the Supabase Admin API.
 
