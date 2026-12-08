@@ -52,11 +52,21 @@ BETBOT was a three-person project: one teammate built the probability engine and
 
 **Frontend-backend integration and UX.** This is where the frontend (designed by a teammate) met real data, and most of it was mine. I reworked game selection so games are ordered upcoming → live → finished and grouped by actual calendar day, handled the empty state when a slate has no available games, and gated live, finished and next-day games. I fixed shareable slip links end to end, and persisted the active slip across navigation so a generated multi is never lost when the user moves between pages. I also handled the display-name flow and forced a re-login after a password reset.
 
-**Backend (FastAPI).** I worked on the FastAPI backend alongside my teammate. My clearest contributions were the game-gating logic (blocking live and finished games, gating tomorrow's) and hardening the backend for deployment - the Dockerfile, the Render runtime and requirements, the health endpoint and the CORS configuration.
+**Backend (FastAPI).** I worked on the FastAPI backend alongside my teammate, with substantial work across `server.py`, `auth.py` and the config. My clearest contributions were the game-gating logic (blocking live and finished games, gating tomorrow's), the auth-related endpoints, and hardening the backend for deployment - the Dockerfile, the Render runtime and requirements, the health endpoint and the CORS configuration.
 
-**Database and auth.** I worked with the Supabase/PostgreSQL side - Supabase Auth integration, migrations and the admin console for managing users and roles. (The credit-system tables were my teammate's.)
+**Database and auth.** I worked with the Supabase/PostgreSQL side - Supabase Auth integration (the auth context and client), migrations and the admin console for managing users and roles. (The credit-system tables were my teammate's.)
 
-**Branding, SEO and analytics.** I did the dark-mode styling across the app and the branded HTML emails, the favicons and logo work, and the SEO and social metadata in the page head, and I integrated PostHog and Vercel Web Analytics for production monitoring.
+**Branding, SEO and analytics.** I did the dark-mode styling across the app and the branded HTML emails (verification, magic link and password reset), the favicons, logos and PWA icons, and the SEO and social metadata in the page head, and I integrated PostHog and Vercel Web Analytics for production monitoring.
+
+### What I worked on, at a glance
+
+- **Deployment:** monorepo setup, Dockerfile, Render blueprint (`render.yaml`, Python 3.11, health check), Vercel config (`vercel.json`), production CORS, environment-based secrets
+- **Backend:** FastAPI server (`server.py`), auth (`auth.py`), config, game-gating logic, deployment hardening
+- **Frontend pages:** the slip generator (`AutoSlip`), game selection (`GameSelect`), the profile page, and the sign-in and password-reset screens, plus the app shell and routing (`App.tsx`, `main.tsx`)
+- **Integration:** wiring the UI to live NBA odds, persisting the active slip across navigation, end-to-end shareable slip links
+- **Auth:** Supabase Auth flows, display-name handling, forced re-login after a password reset
+- **Branding & SEO:** dark mode, branded transactional emails, favicons and PWA icons, page metadata (`index.html`)
+- **Analytics:** PostHog and Vercel Web Analytics
 
 Here's the request flow the app follows, end to end:
 
