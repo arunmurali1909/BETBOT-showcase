@@ -54,7 +54,7 @@ BETBOT was a three-person project: one teammate built the probability engine and
 
 **Backend (FastAPI).** I worked on the FastAPI backend alongside my teammate, with substantial work across `server.py`, `auth.py` and the config. My clearest contributions were the game-gating logic (blocking live and finished games, gating tomorrow's), the auth-related endpoints, and hardening the backend for deployment - the Dockerfile, the Render runtime and requirements, the health endpoint and the CORS configuration.
 
-**Database and auth.** I worked with the Supabase/PostgreSQL side - Supabase Auth integration (the auth context and client), migrations and the admin console for managing users and roles. (The credit-system tables were my teammate's.)
+**Database and auth (Supabase).** The database and auth run on Supabase, and I managed most of it directly in the Supabase console rather than through migrations in the repo - the PostgreSQL tables, the authentication settings, and users and roles. On the app side I wired Supabase Auth into the frontend and backend (the auth context, the Supabase client and the auth endpoints).
 
 **Branding, SEO and analytics.** I did the dark-mode styling across the app and the branded HTML emails (verification, magic link and password reset), the favicons, logos and PWA icons, and the SEO and social metadata in the page head, and I integrated PostHog and Vercel Web Analytics for production monitoring.
 
@@ -64,7 +64,7 @@ BETBOT was a three-person project: one teammate built the probability engine and
 - **Backend:** FastAPI server (`server.py`), auth (`auth.py`), config, game-gating logic, deployment hardening
 - **Frontend pages:** the slip generator (`AutoSlip`), game selection (`GameSelect`), the profile page, and the sign-in and password-reset screens, plus the app shell and routing (`App.tsx`, `main.tsx`)
 - **Integration:** wiring the UI to live NBA odds, persisting the active slip across navigation, end-to-end shareable slip links
-- **Auth:** Supabase Auth flows, display-name handling, forced re-login after a password reset
+- **Database & auth:** managed the Supabase/PostgreSQL project in the console (tables, auth settings, users and roles); Supabase Auth flows, display-name handling, forced re-login after a password reset
 - **Branding & SEO:** dark mode, branded transactional emails, favicons and PWA icons, page metadata (`index.html`)
 - **Analytics:** PostHog and Vercel Web Analytics
 
