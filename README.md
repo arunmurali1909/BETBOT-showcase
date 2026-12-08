@@ -44,19 +44,21 @@ flowchart LR
     FE --> AN[PostHog + Vercel<br/>analytics]
 ```
 
-## My part: API, integration and deployment
+## My part: deployment, integration and backend
 
-BETBOT was a three-person project: one teammate built the probability engine and the stats pipeline, another designed the frontend, and I owned the middle and the plumbing - the API that connects the frontend to the Python engine, the production deployment, and the Supabase/PostgreSQL database.
+BETBOT was a three-person project: one teammate built the probability engine and the stats pipeline, another designed the frontend, and I took the project from working code to a deployed product - the deployment and infrastructure, the frontend-backend integration, and a share of the FastAPI backend.
 
-**The REST API (FastAPI).** I wrote the first FastAPI server, which turned what had been a command-line tool into a web service. The main endpoints are `GET /api/games` (live games and bookmakers from The Odds API) and `POST /api/slip/generate`, which validates the request with Pydantic and returns an optimised multi. I added the business rules that live at the API boundary too - a time-window check that blocks slips for games already in progress, and an authenticated account-deletion endpoint protected by a JWT dependency that removes the user through the Supabase Admin API.
+**Deployment and infrastructure (my main area).** I merged the separate frontend and backend repos into a single monorepo, containerised the backend with Docker, and wrote the Render blueprint - a pinned Python 3.11 runtime, build and start commands, a health-check endpoint and environment variables. I deployed the frontend to Vercel with SPA rewrites so client-side routes like shared slips resolve, set up the production CORS allowlist in place of a wildcard, and moved the API keys and secrets out of the code into environment variables on Render and Vercel. Most of the work that turned a repo that ran locally into a live site at betbot.au was mine.
 
-**Frontend ↔ backend.** I wrote the typed API client (`lib/api.ts`) that the React app talks to, with an environment-driven base URL so the same build runs locally and in production. I wired the backend into the UI so game selection and slip generation use real NBA odds instead of mock data, and made sure state stayed consistent - the active slip survives navigation, shared slip links work end to end, and the profile and password-reset flows are hooked into Supabase Auth.
+**Frontend–backend integration and UX.** This is where the frontend (designed by a teammate) met real data, and most of it was mine. I reworked game selection so games are ordered upcoming → live → finished and grouped by actual calendar day, handled the empty state when a slate has no available games, and gated live, finished and next-day games. I fixed shareable slip links end to end, and persisted the active slip across navigation so a generated multi is never lost when the user moves between pages. I also handled the display-name flow and forced a re-login after a password reset.
 
-**Deployment.** I merged the separate frontend and backend repos into one, containerised the backend with Docker and wrote the Render blueprint (pinned Python runtime, build and start commands, environment variables), and deployed the frontend to Vercel with SPA rewrites so client-side routes like shared slips resolve. I tightened CORS from a wildcard down to an explicit allowlist of our domains, and moved every secret out of the code into environment variables on Render and Vercel. Vercel Web Analytics and PostHog went in for production monitoring.
+**Backend (FastAPI).** I worked on the FastAPI backend alongside my teammate. My clearest contributions were the game-gating logic (blocking live and finished games, gating tomorrow's) and hardening the backend for deployment - the Dockerfile, the Render runtime and requirements, the health endpoint and the CORS configuration.
 
-**Database.** I managed the Supabase/PostgreSQL database - applying schema migrations, managing users, roles and admin accounts, and maintaining the tables behind auth, profiles and the credit system - and integrated Supabase Auth with the backend.
+**Database and auth.** I worked with the Supabase/PostgreSQL side - Supabase Auth integration, migrations and the admin console for managing users and roles. (The credit-system tables were my teammate's.)
 
-Here's the request flow I built, end to end:
+**Branding, SEO and analytics.** I did the dark-mode styling across the app and the branded HTML emails, the favicons and logo work, and the SEO and social metadata in the page head, and I integrated PostHog and Vercel Web Analytics for production monitoring.
+
+Here's the request flow the app follows, end to end:
 
 ```mermaid
 sequenceDiagram
